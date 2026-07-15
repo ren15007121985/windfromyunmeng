@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风起云梦 · Wind from Yunmeng</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0a0c14;
+            --bg-card: #121620;
+            --text: #e0e4f0;
+            --text-dim: #8890b0;
+            --accent: #6c9fff;
+            --accent-warm: #f0a060;
+            --border: #1e2435;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== Animated Background ===== */
+        .bg-layer {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 20%, rgba(108,159,255,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 70%, rgba(240,160,96,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 50%, rgba(108,159,255,0.03) 0%, transparent 80%);
+        }
+
+        .particles {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+            animation: drift linear infinite;
+        }
+        @keyframes drift {
+            0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+            10%  { opacity: 0.6; }
+            90%  { opacity: 0.6; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+        }
+
+        /* ===== Layout ===== */
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(10,12,20,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        nav .container {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 16px; padding-bottom: 16px;
+        }
+        .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
+        .nav-logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text); }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; padding-top: 80px;
+        }
+        .hero-tag {
+            display: inline-block; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--accent); border: 1px solid rgba(108,159,255,0.25); border-radius: 100px;
+            padding: 6px 18px; margin-bottom: 32px;
+        }
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.15;
+            letter-spacing: 0.03em; margin-bottom: 16px;
+        }
+        .hero h1 .cn { display: block; color: var(--text); }
+        .hero h1 .en { display: block; font-size: 0.35em; font-weight: 400; color: var(--text-dim); letter-spacing: 0.08em; margin-top: 8px; }
+        .hero p {
+            font-size: 1.15rem; color: var(--text-dim); max-width: 540px; margin-bottom: 40px;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; border-radius: 100px; font-size: 0.95rem; font-weight: 600;
+            text-decoration: none; transition: all 0.25s; cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: #5b8dee; transform: translateY(-1px); box-shadow: 0 8px 30px rgba(108,159,255,0.3); }
+        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ===== Sections ===== */
+        section { padding: 100px 0; }
+        .section-label {
+            font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 16px;
+        }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 16px; }
+        .section-desc { color: var(--text-dim); max-width: 560px; margin-bottom: 48px; font-size: 1.05rem; }
+
+        /* ===== Cards ===== */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 32px; transition: all 0.3s;
+        }
+        .card:hover { border-color: rgba(108,159,255,0.3); transform: translateY(-2px); }
+        .card-icon { font-size: 2rem; margin-bottom: 16px; }
+        .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .card p { color: var(--text-dim); font-size: 0.9rem; }
+
+        /* ===== About ===== */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-text p { color: var(--text-dim); margin-bottom: 16px; }
+        .brand-meaning {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+        }
+        .brand-meaning h3 { font-size: 1.1rem; margin-bottom: 16px; }
+        .brand-meaning .line { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; }
+        .brand-meaning .char { font-size: 1.8rem; font-weight: 800; color: var(--accent); min-width: 48px; }
+        .brand-meaning .meaning { color: var(--text-dim); font-size: 0.95rem; }
+        .brand-meaning .meaning strong { color: var(--text); font-weight: 600; }
+
+        /* ===== Contact ===== */
+        .contact-box {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 48px; text-align: center; max-width: 500px; margin: 0 auto;
+        }
+        .contact-box .email {
+            font-size: 1.4rem; font-weight: 600; color: var(--accent);
+            text-decoration: none; display: block; margin: 16px 0;
+        }
+        .contact-box .email:hover { text-decoration: underline; }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center; padding: 40px 0; border-top: 1px solid var(--border);
+            color: var(--text-dim); font-size: 0.85rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero h1 .en { font-size: 0.4em; }
+            .contact-box { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+
+<!-- Wind particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Navigation -->
+<nav>
+    <div class="container">
+        <a href="#" class="nav-logo"><span>⻛</span>起云梦</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#what-i-do">What I Do</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-tag">✦ Indie Creator</div>
+        <h1>
+            <span class="cn">风起云梦</span>
+            <span class="en">Wind from Yunmeng</span>
+        </h1>
+        <p>
+            Web 应用开发者 · 独立自媒体人 · 未来 AI 短片创作者。
+            风起于青萍之末，梦生于云海之间。
+        </p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">联系我</a>
+            <a href="#what-i-do" class="btn btn-outline">了解更多</a>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="section-label">About</div>
+                <h2 class="section-title">关于风起云梦</h2>
+                <p>
+                    「风起云梦」是一个独立创作品牌，致力于 Web 应用与软件开发，
+                    同时运营自媒体内容。未来将持续探索 AI 视频短片等数字创作领域。
+                </p>
+                <p>
+                    风起，是灵感的涌动；云梦，是创造的彼岸。每一次创作，都是一阵风，吹向未知的云梦之地。
+                </p>
+            </div>
+            <div class="brand-meaning">
+                <h3>品牌释义</h3>
+                <div class="line"><span class="char">风</span><span class="meaning"><strong>Wind</strong> — 灵感，流动，驱动力</span></div>
+                <div class="line"><span class="char">起</span><span class="meaning"><strong>Rise</strong> — 启动，出发，行动力</span></div>
+                <div class="line"><span class="char">云</span><span class="meaning"><strong>Cloud</strong> — 数据，连接，无限可能</span></div>
+                <div class="line"><span class="char">梦</span><span class="meaning"><strong>Dream</strong> — 愿景，创造，想象力</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What I Do -->
+<section id="what-i-do">
+    <div class="container">
+        <div class="section-label">What I Do</div>
+        <h2 class="section-title">我的创作领域</h2>
+        <p class="section-desc">跨领域创作，用一个品牌连接所有热爱。</p>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">🖥️</div>
+                <h3>Web App 开发</h3>
+                <p>独立开发实用 Web 应用与工具软件，专注用户体验和产品打磨。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>自媒体运营</h3>
+                <p>创作编程、技术、AI 相关内容，在各大平台分享知识与见解。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎬</div>
+                <h3>AI 视频短片</h3>
+                <p>探索 AI 驱动的视频创作，用新技术讲述有温度的故事。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <div class="container">
+        <div class="contact-box">
+            <div class="section-label">Contact</div>
+            <h2 class="section-title">联系我</h2>
+            <p style="color:var(--text-dim);margin-bottom:8px;">合作、交流、或者只是打个招呼 👋</p>
+            <a href="mailto:hello@windfromyunmeng.com" class="email">hello@windfromyunmeng.com</a>
+            <p style="color:var(--text-dim);font-size:0.85rem;">域名邮箱即将上线</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>&copy; 2026 风起云梦 · <a href="https://windfromyunmeng.com">windfromyunmeng.com</a></p>
+    </div>
+</footer>
+
+<script>
+// Generate floating wind particles
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 120 + 40;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = Math.random() * 100 + '%';
+    p.style.setProperty('--dx', (Math.random() - 0.5) * 400 + 'px');
+    p.style.setProperty('--dy', (Math.random() - 0.5) * 300 + 'px');
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    particlesEl.appendChild(p);
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
+</body>
+</html>
