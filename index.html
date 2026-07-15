@@ -1,49 +1,126 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+    <!-- ===== SEO Meta ===== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>风起云梦 · Wind from Yunmeng</title>
-    <style>
-        /* ===== Reset & Base ===== */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    <title>风起云梦 · Wind from Yunmeng | Web开发 · 自媒体 · AI创作</title>
+    <meta name="description" content="风起云梦是独立创作品牌「云梦风起网络工作室」旗下站点，专注 Web 应用开发、自媒体运营与 AI 视频短片创作。Wind from Yunmeng.">
+    <meta name="keywords" content="风起云梦,Wind from Yunmeng,Web开发,自媒体,AI视频,独立开发者,云梦风起网络工作室">
+    <meta name="author" content="风起云梦">
+    <link rel="canonical" href="https://windfromyunmeng.com">
+    <meta name="robots" content="index, follow">
 
+    <!-- Open Graph -->
+    <meta property="og:title" content="风起云梦 · Wind from Yunmeng">
+    <meta property="og:description" content="Web 应用开发 · 独立自媒体 · AI 短片创作。风起于青萍之末，梦生于云海之间。">
+    <meta property="og:url" content="https://windfromyunmeng.com">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="风起云梦">
+    <meta property="og:locale" content="zh_CN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="风起云梦 · Wind from Yunmeng">
+    <meta name="twitter:description" content="Web 应用开发 · 独立自媒体 · AI 短片创作。">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "风起云梦",
+      "alternateName": "Wind from Yunmeng",
+      "url": "https://windfromyunmeng.com",
+      "email": "renchuanjun@windfromyunmeng.com",
+      "description": "独立创作品牌，专注 Web 应用开发、自媒体运营与 AI 视频短片创作。",
+      "founder": { "@type": "Person", "name": "renchuanjun" }
+    }
+    </script>
+
+    <style>
+        /* ==========================================
+           THEME VARIABLES
+           ========================================== */
         :root {
+            /* Dark theme (default) */
             --bg: #0a0c14;
             --bg-card: #121620;
+            --bg-card-hover: #181d2a;
             --text: #e0e4f0;
+            --text-heading: #f0f3ff;
             --text-dim: #8890b0;
+            --text-dim2: #5c6480;
             --accent: #6c9fff;
+            --accent-dim: rgba(108,159,255,0.15);
             --accent-warm: #f0a060;
             --border: #1e2435;
+            --border-hover: rgba(108,159,255,0.3);
+            --shadow: 0 8px 30px rgba(0,0,0,0.3);
+            --nav-bg: rgba(10,12,20,0.85);
+            --tag-bg: rgba(108,159,255,0.1);
+            --tag-text: var(--accent);
+            --hero-glow: rgba(108,159,255,0.06);
+            --hero-glow2: rgba(240,160,96,0.04);
+            --hero-glow3: rgba(108,159,255,0.03);
         }
 
+        /* Light theme */
+        [data-theme="light"] {
+            --bg: #f5f6fa;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f8f9ff;
+            --text: #2c3144;
+            --text-heading: #121420;
+            --text-dim: #5c6480;
+            --text-dim2: #99a0b8;
+            --accent: #4a7de0;
+            --accent-dim: rgba(74,125,224,0.1);
+            --accent-warm: #e08840;
+            --border: #e0e4f0;
+            --border-hover: rgba(74,125,224,0.35);
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --nav-bg: rgba(245,246,250,0.9);
+            --tag-bg: rgba(74,125,224,0.08);
+            --tag-text: var(--accent);
+            --hero-glow: rgba(74,125,224,0.04);
+            --hero-glow2: rgba(224,136,64,0.03);
+            --hero-glow3: rgba(74,125,224,0.02);
+        }
+
+        /* ==========================================
+           RESET & BASE
+           ========================================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.7;
             overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
         }
 
         /* ===== Animated Background ===== */
         .bg-layer {
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
             background:
-                radial-gradient(ellipse 80% 60% at 20% 20%, rgba(108,159,255,0.06) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 80% at 80% 70%, rgba(240,160,96,0.04) 0%, transparent 60%),
-                radial-gradient(ellipse 50% 50% at 50% 50%, rgba(108,159,255,0.03) 0%, transparent 80%);
+                radial-gradient(ellipse 80% 60% at 20% 20%, var(--hero-glow) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 70%, var(--hero-glow2) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 50%, var(--hero-glow3) 0%, transparent 80%);
         }
-
-        .particles {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-        }
+        .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
         .particle {
-            position: absolute;
-            background: rgba(255,255,255,0.03);
-            border-radius: 50%;
+            position: absolute; border-radius: 50%;
             animation: drift linear infinite;
         }
+        [data-theme="dark"] .particle,
+        :root .particle { background: rgba(255,255,255,0.03); }
+        [data-theme="light"] .particle { background: rgba(74,125,224,0.04); }
+
         @keyframes drift {
             0%   { transform: translate(0, 0) scale(1); opacity: 0; }
             10%  { opacity: 0.6; }
@@ -52,134 +129,218 @@
         }
 
         /* ===== Layout ===== */
-        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
-        /* ===== Navigation ===== */
+        /* ==========================================
+           NAVIGATION
+           ========================================== */
         nav {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            background: rgba(10,12,20,0.85);
-            backdrop-filter: blur(12px);
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
+            transition: background 0.3s, border 0.3s;
         }
         nav .container {
             display: flex; align-items: center; justify-content: space-between;
-            padding-top: 16px; padding-bottom: 16px;
+            padding-top: 14px; padding-bottom: 14px;
         }
-        .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
-        .nav-logo span { color: var(--accent); }
-        .nav-links { display: flex; gap: 32px; list-style: none; }
-        .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-        .nav-links a:hover { color: var(--text); }
+        .nav-left { display: flex; align-items: center; gap: 40px; }
+        .nav-logo { font-size: 1.05rem; font-weight: 700; color: var(--text-heading); text-decoration: none; letter-spacing: 0.02em; white-space: nowrap; }
+        .nav-logo .accent { color: var(--accent); }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; white-space: nowrap; }
+        .nav-links a:hover { color: var(--text-heading); }
 
-        /* ===== Hero ===== */
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 100px; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.1rem; transition: all 0.2s;
+            color: var(--text-dim);
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ==========================================
+           HERO
+           ========================================== */
         .hero {
             min-height: 100vh; display: flex; align-items: center; padding-top: 80px;
         }
         .hero-tag {
-            display: inline-block; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
-            color: var(--accent); border: 1px solid rgba(108,159,255,0.25); border-radius: 100px;
-            padding: 6px 18px; margin-bottom: 32px;
+            display: inline-block; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--accent); border: 1px solid var(--accent-dim); border-radius: 100px;
+            padding: 5px 16px; margin-bottom: 28px;
         }
-        .hero h1 {
-            font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.15;
-            letter-spacing: 0.03em; margin-bottom: 16px;
-        }
-        .hero h1 .cn { display: block; color: var(--text); }
-        .hero h1 .en { display: block; font-size: 0.35em; font-weight: 400; color: var(--text-dim); letter-spacing: 0.08em; margin-top: 8px; }
-        .hero p {
-            font-size: 1.15rem; color: var(--text-dim); max-width: 540px; margin-bottom: 40px;
-        }
-        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .hero h1 { font-size: clamp(2.6rem, 5.5vw, 4.2rem); font-weight: 800; line-height: 1.15; letter-spacing: 0.03em; margin-bottom: 12px; }
+        .hero h1 .cn { display: block; color: var(--text-heading); }
+        .hero h1 .en { display: block; font-size: 0.33em; font-weight: 400; color: var(--text-dim); letter-spacing: 0.08em; margin-top: 6px; }
+        .hero p { font-size: 1.1rem; color: var(--text-dim); max-width: 520px; margin-bottom: 36px; }
+        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
         .btn {
             display: inline-flex; align-items: center; gap: 8px;
-            padding: 12px 28px; border-radius: 100px; font-size: 0.95rem; font-weight: 600;
-            text-decoration: none; transition: all 0.25s; cursor: pointer; border: none;
+            padding: 11px 26px; border-radius: 100px; font-size: 0.93rem; font-weight: 600;
+            text-decoration: none; transition: all 0.25s; cursor: pointer; border: none; font-family: inherit;
         }
         .btn-primary { background: var(--accent); color: #fff; }
-        .btn-primary:hover { background: #5b8dee; transform: translateY(-1px); box-shadow: 0 8px 30px rgba(108,159,255,0.3); }
+        .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 30px var(--accent-dim); }
         .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
         .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-        /* ===== Sections ===== */
-        section { padding: 100px 0; }
+        /* Stat counter */
+        .hero-stats { display: flex; gap: 32px; margin-top: 32px; }
+        .hero-stats .stat { text-align: center; }
+        .hero-stats .stat-num {
+            font-size: 1.5rem; font-weight: 700; color: var(--text-heading);
+        }
+        .hero-stats .stat-label { font-size: 0.8rem; color: var(--text-dim2); margin-top: 2px; }
+
+        /* ==========================================
+           SECTIONS (shared)
+           ========================================== */
+        section { padding: 90px 0; }
         .section-label {
             font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
-            color: var(--accent); margin-bottom: 16px;
+            color: var(--accent); margin-bottom: 14px; font-weight: 600;
         }
-        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 16px; }
-        .section-desc { color: var(--text-dim); max-width: 560px; margin-bottom: 48px; font-size: 1.05rem; }
+        .section-title { font-size: 1.9rem; font-weight: 700; margin-bottom: 12px; color: var(--text-heading); }
+        .section-desc { color: var(--text-dim); max-width: 560px; margin-bottom: 44px; font-size: 1.02rem; }
 
-        /* ===== Cards ===== */
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .card {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-            padding: 32px; transition: all 0.3s;
-        }
-        .card:hover { border-color: rgba(108,159,255,0.3); transform: translateY(-2px); }
-        .card-icon { font-size: 2rem; margin-bottom: 16px; }
-        .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
-        .card p { color: var(--text-dim); font-size: 0.9rem; }
-
-        /* ===== About ===== */
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-        .about-text p { color: var(--text-dim); margin-bottom: 16px; }
+        /* ==========================================
+           ABOUT
+           ========================================== */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .about-text p { color: var(--text-dim); margin-bottom: 14px; }
         .brand-meaning {
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+            transition: background 0.3s, border 0.3s;
         }
-        .brand-meaning h3 { font-size: 1.1rem; margin-bottom: 16px; }
-        .brand-meaning .line { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; }
-        .brand-meaning .char { font-size: 1.8rem; font-weight: 800; color: var(--accent); min-width: 48px; }
-        .brand-meaning .meaning { color: var(--text-dim); font-size: 0.95rem; }
+        .brand-meaning h3 { font-size: 1.05rem; margin-bottom: 18px; color: var(--text-heading); }
+        .brand-meaning .line { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+        .brand-meaning .char { font-size: 1.7rem; font-weight: 800; color: var(--accent); min-width: 44px; }
+        .brand-meaning .meaning { color: var(--text-dim); font-size: 0.92rem; }
         .brand-meaning .meaning strong { color: var(--text); font-weight: 600; }
 
-        /* ===== Contact ===== */
+        /* ==========================================
+           CARDS (What I Do / Projects / Blog)
+           ========================================== */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 30px; transition: all 0.3s; text-decoration: none; color: inherit; display: block;
+        }
+        a.card:hover { border-color: var(--border-hover); transform: translateY(-2px); box-shadow: var(--shadow); }
+        .card-icon { font-size: 1.8rem; margin-bottom: 14px; }
+        .card h3 { font-size: 1.08rem; margin-bottom: 6px; color: var(--text-heading); }
+        .card p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; }
+
+        /* Tags */
+        .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+        .tag {
+            font-size: 0.72rem; padding: 4px 10px; border-radius: 100px;
+            background: var(--tag-bg); color: var(--tag-text);
+            white-space: nowrap;
+        }
+        .card-meta { font-size: 0.78rem; color: var(--text-dim2); margin-top: 10px; }
+
+        /* ==========================================
+           SOCIAL LINKS
+           ========================================== */
+        .social-grid { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+        .social-link {
+            display: flex; align-items: center; gap: 10px;
+            padding: 14px 24px; border-radius: 14px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            text-decoration: none; color: var(--text); font-weight: 500;
+            transition: all 0.25s; font-size: 0.95rem;
+        }
+        .social-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+        .social-link .icon { font-size: 1.3rem; }
+        .social-link .handle { color: var(--text-dim); font-size: 0.85rem; }
+
+        /* ==========================================
+           VISIT COUNTER
+           ========================================== */
+        .visit-counter {
+            text-align: center; padding: 16px 0; color: var(--text-dim2); font-size: 0.82rem;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .visit-counter strong { color: var(--accent); font-size: 1.05rem; }
+
+        /* ==========================================
+           CONTACT
+           ========================================== */
         .contact-box {
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-            padding: 48px; text-align: center; max-width: 500px; margin: 0 auto;
+            padding: 44px; text-align: center; max-width: 500px; margin: 0 auto;
+            transition: background 0.3s;
         }
         .contact-box .email {
-            font-size: 1.4rem; font-weight: 600; color: var(--accent);
-            text-decoration: none; display: block; margin: 16px 0;
+            font-size: 1.3rem; font-weight: 600; color: var(--accent);
+            text-decoration: none; display: block; margin: 14px 0;
+            word-break: break-all;
         }
         .contact-box .email:hover { text-decoration: underline; }
 
-        /* ===== Footer ===== */
+        /* ==========================================
+           FOOTER
+           ========================================== */
         footer {
-            text-align: center; padding: 40px 0; border-top: 1px solid var(--border);
-            color: var(--text-dim); font-size: 0.85rem;
+            text-align: center; padding: 36px 0; border-top: 1px solid var(--border);
+            color: var(--text-dim); font-size: 0.84rem;
         }
         footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
 
-        /* ===== Responsive ===== */
+        /* ==========================================
+           RESPONSIVE
+           ========================================== */
         @media (max-width: 768px) {
             .nav-links { display: none; }
-            .about-grid { grid-template-columns: 1fr; gap: 32px; }
-            .hero h1 { font-size: 2.4rem; }
-            .hero h1 .en { font-size: 0.4em; }
-            .contact-box { padding: 32px 24px; }
+            .about-grid { grid-template-columns: 1fr; gap: 28px; }
+            .hero h1 { font-size: 2.3rem; }
+            .hero h1 .en { font-size: 0.42em; }
+            .hero-stats { gap: 20px; }
+            .contact-box { padding: 28px 20px; }
+            .social-grid { gap: 10px; }
+            .social-link { padding: 12px 18px; font-size: 0.88rem; }
+            section { padding: 60px 0; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats { flex-wrap: wrap; gap: 16px; }
+            .hero-buttons .btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
 <div class="bg-layer"></div>
-
-<!-- Wind particles -->
 <div class="particles" id="particles"></div>
 
-<!-- Navigation -->
+<!-- ====== NAVIGATION ====== -->
 <nav>
     <div class="container">
-        <a href="#" class="nav-logo"><span>⻛</span>起云梦</a>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#what-i-do">What I Do</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <div class="nav-left">
+            <a href="#" class="nav-logo"><span class="accent">⻛</span>起云梦</a>
+            <ul class="nav-links">
+                <li><a href="#about">关于</a></li>
+                <li><a href="#what-i-do">领域</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#blog">博客</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">🌙</button>
+        </div>
     </div>
 </nav>
 
-<!-- Hero -->
+<!-- ====== HERO ====== -->
 <section class="hero">
     <div class="container">
         <div class="hero-tag">✦ Indie Creator</div>
@@ -188,17 +349,23 @@
             <span class="en">Wind from Yunmeng</span>
         </h1>
         <p>
-            Web 应用开发者 · 独立自媒体人 · 未来 AI 短片创作者。
+            Web 应用开发者 · 独立自媒体人 · AI 短片创作者。
             风起于青萍之末，梦生于云海之间。
         </p>
         <div class="hero-buttons">
-            <a href="#contact" class="btn btn-primary">联系我</a>
-            <a href="#what-i-do" class="btn btn-outline">了解更多</a>
+            <a href="#projects" class="btn btn-primary">查看作品</a>
+            <a href="#contact" class="btn btn-outline">联系我</a>
+            <a href="/blog/" class="btn btn-outline">阅读博客</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-num" id="pageViews">—</div><div class="stat-label">页面访问</div></div>
+            <div class="stat"><div class="stat-num">3+</div><div class="stat-label">创作领域</div></div>
+            <div class="stat"><div class="stat-num">∞</div><div class="stat-label">可能</div></div>
         </div>
     </div>
 </section>
 
-<!-- About -->
+<!-- ====== ABOUT ====== -->
 <section id="about">
     <div class="container">
         <div class="about-grid">
@@ -206,8 +373,9 @@
                 <div class="section-label">About</div>
                 <h2 class="section-title">关于风起云梦</h2>
                 <p>
-                    「风起云梦」是一个独立创作品牌，致力于 Web 应用与软件开发，
-                    同时运营自媒体内容。未来将持续探索 AI 视频短片等数字创作领域。
+                    「风起云梦」是<strong>云梦风起网络工作室</strong>旗下独立创作品牌，
+                    致力于 Web 应用与软件开发，同时运营自媒体内容，
+                    未来将持续探索 AI 视频短片等数字创作领域。
                 </p>
                 <p>
                     风起，是灵感的涌动；云梦，是创造的彼岸。每一次创作，都是一阵风，吹向未知的云梦之地。
@@ -224,78 +392,244 @@
     </div>
 </section>
 
-<!-- What I Do -->
+<!-- ====== WHAT I DO ====== -->
 <section id="what-i-do">
     <div class="container">
         <div class="section-label">What I Do</div>
-        <h2 class="section-title">我的创作领域</h2>
+        <h2 class="section-title">创作领域</h2>
         <p class="section-desc">跨领域创作，用一个品牌连接所有热爱。</p>
         <div class="card-grid">
             <div class="card">
                 <div class="card-icon">🖥️</div>
                 <h3>Web App 开发</h3>
-                <p>独立开发实用 Web 应用与工具软件，专注用户体验和产品打磨。</p>
+                <p>独立开发实用 Web 应用与工具软件，从想法到产品，全栈交付。</p>
+                <div class="card-tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">全栈</span></div>
             </div>
             <div class="card">
                 <div class="card-icon">📝</div>
                 <h3>自媒体运营</h3>
-                <p>创作编程、技术、AI 相关内容，在各大平台分享知识与见解。</p>
+                <p>创作编程、技术、AI 相关内容，在各大平台分享知识与独到见解。</p>
+                <div class="card-tags"><span class="tag">教程</span><span class="tag">测评</span><span class="tag">知识分享</span></div>
             </div>
             <div class="card">
                 <div class="card-icon">🎬</div>
                 <h3>AI 视频短片</h3>
-                <p>探索 AI 驱动的视频创作，用新技术讲述有温度的故事。</p>
+                <p>探索 AI 驱动的视频创作，用新技术讲述有温度、有力量的故事。</p>
+                <div class="card-tags"><span class="tag">AI生成</span><span class="tag">创意短片</span><span class="tag">故事</span></div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Contact -->
-<section id="contact">
+<!-- ====== PROJECTS ====== -->
+<section id="projects">
+    <div class="container">
+        <div class="section-label">Projects</div>
+        <h2 class="section-title">项目作品</h2>
+        <p class="section-desc">一个作品，一阵风。从零到一，持续打磨中。</p>
+        <div class="card-grid">
+            <a href="https://windfromyunmeng.com" class="card" target="_blank" rel="noopener">
+                <div class="card-icon">🌐</div>
+                <h3>个人官网 &nbsp;↗</h3>
+                <p>风起云梦品牌官网，展示作品、博客与联系方式。</p>
+                <div class="card-tags"><span class="tag">HTML/CSS</span><span class="tag">GitHub Pages</span><span class="tag">响应式</span></div>
+            </a>
+            <div class="card">
+                <div class="card-icon">🚧</div>
+                <h3>更多项目开发中…</h3>
+                <p>Web App、工具软件、创意作品陆续上线，敬请期待。</p>
+                <div class="card-tags"><span class="tag">Coming Soon</span></div>
+            </div>
+            <a href="https://github.com/ren15007121985" class="card" target="_blank" rel="noopener">
+                <div class="card-icon">💻</div>
+                <h3>GitHub 主页 &nbsp;↗</h3>
+                <p>开源代码与技术沉淀，欢迎 Star 和 Follow。</p>
+                <div class="card-tags"><span class="tag">GitHub</span><span class="tag">开源</span></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ====== BLOG ====== -->
+<section id="blog">
+    <div class="container">
+        <div class="section-label">Blog</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <h2 class="section-title" style="margin-bottom:0;">最新文章</h2>
+            <a href="/blog/" class="btn btn-outline" style="padding:8px 20px;font-size:0.85rem;">查看全部 →</a>
+        </div>
+        <p class="section-desc" style="margin-top:6px;">技术笔记、创作心得、独立开发日志。</p>
+        <div class="card-grid" id="blogCardGrid">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- ====== SOCIAL ====== -->
+<section id="social" style="padding-top:40px;">
+    <div class="container" style="text-align:center;">
+        <div class="section-label">Connect</div>
+        <h2 class="section-title">找到我</h2>
+        <p class="section-desc" style="margin-left:auto;margin-right:auto;">关注我在各大平台的账号，交个朋友。</p>
+        <div class="social-grid">
+            <a href="https://github.com/ren15007121985" class="social-link" target="_blank" rel="noopener">
+                <span class="icon">🐙</span> GitHub
+                <span class="handle">@ren15007121985</span>
+            </a>
+            <a href="mailto:renchuanjun@windfromyunmeng.com" class="social-link">
+                <span class="icon">📧</span> Email
+                <span class="handle">renchuanjun@windfromyunmeng.com</span>
+            </a>
+            <a href="#" class="social-link" id="wechatLink" onclick="return false;" style="cursor:default;">
+                <span class="icon">💬</span> 微信
+                <span class="handle">风起云梦</span>
+            </a>
+            <a href="https://space.bilibili.com/" class="social-link" target="_blank" rel="noopener">
+                <span class="icon">📺</span> B站
+                <span class="handle">即将开通</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section id="contact" style="padding-top:40px;">
     <div class="container">
         <div class="contact-box">
             <div class="section-label">Contact</div>
             <h2 class="section-title">联系我</h2>
-            <p style="color:var(--text-dim);margin-bottom:8px;">合作、交流、或者只是打个招呼 👋</p>
+            <p style="color:var(--text-dim);margin-bottom:6px;">合作提案、技术交流，或者只是打个招呼 👋</p>
             <a href="mailto:renchuanjun@windfromyunmeng.com" class="email">renchuanjun@windfromyunmeng.com</a>
         </div>
     </div>
 </section>
 
-<!-- Footer -->
+<!-- ====== VISIT COUNTER ====== -->
+<div class="visit-counter">
+    👀 本站累计被访问了 <strong id="visitCount">—</strong> 次（你的浏览器）
+</div>
+
+<!-- ====== FOOTER ====== -->
 <footer>
     <div class="container">
         <p>&copy; 2026 风起云梦 · 云梦风起网络工作室</p>
-        <p style="margin-top:4px;"><a href="https://windfromyunmeng.com">windfromyunmeng.com</a></p>
+        <p style="margin-top:4px;">
+            <a href="https://windfromyunmeng.com">windfromyunmeng.com</a>
+            &nbsp;·&nbsp;
+            <a href="/blog/">博客</a>
+            &nbsp;·&nbsp;
+            <a href="/sitemap.xml">Sitemap</a>
+        </p>
     </div>
 </footer>
 
 <script>
-// Generate floating wind particles
-const particlesEl = document.getElementById('particles');
-for (let i = 0; i < 30; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = Math.random() * 120 + 40;
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.top = Math.random() * 100 + '%';
-    p.style.setProperty('--dx', (Math.random() - 0.5) * 400 + 'px');
-    p.style.setProperty('--dy', (Math.random() - 0.5) * 300 + 'px');
-    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
-    p.style.animationDelay = (Math.random() * 10) + 's';
-    particlesEl.appendChild(p);
-}
+// ===== THEME TOGGLE =====
+(function() {
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
 
-// Smooth scroll for nav links
+    // Load saved theme or default to dark
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+        html.setAttribute('data-theme', 'light');
+        toggle.textContent = '☀️';
+    } else {
+        html.removeAttribute('data-theme');
+        toggle.textContent = '🌙';
+    }
+
+    toggle.addEventListener('click', () => {
+        if (html.hasAttribute('data-theme')) {
+            html.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'dark');
+            toggle.textContent = '🌙';
+        } else {
+            html.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            toggle.textContent = '☀️';
+        }
+    });
+})();
+
+// ===== PARTICLES =====
+(function() {
+    const el = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 120 + 40;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.setProperty('--dx', (Math.random() - 0.5) * 400 + 'px');
+        p.style.setProperty('--dy', (Math.random() - 0.5) * 300 + 'px');
+        p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        el.appendChild(p);
+    }
+})();
+
+// ===== SMOOTH SCROLL =====
 document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-        e.preventDefault();
         const target = document.querySelector(a.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
     });
 });
+
+// ===== VISIT COUNTER (localStorage) =====
+(function() {
+    const key = 'wfym_visit_count';
+    let count = parseInt(localStorage.getItem(key) || '0', 10);
+    count++;
+    localStorage.setItem(key, count.toString());
+    document.getElementById('visitCount').textContent = count;
+    document.getElementById('pageViews').textContent = count;
+})();
+
+// ===== BLOG POSTS (simple data store) =====
+const blogPosts = [
+    {
+        title: '你好，世界 🌍',
+        slug: 'hello-world',
+        date: '2026-07-15',
+        excerpt: '第一篇博客，记录「风起云梦」品牌上线的心路历程。从域名注册到网站部署，一个独立创作者的起点。',
+        tags: ['随笔', '独立开发']
+    },
+    {
+        title: '如何用 GitHub Pages + 自定义域名 零成本搭建个人网站',
+        slug: 'github-pages-custom-domain',
+        date: '2026-07-20',
+        excerpt: '从注册域名到上线，零服务器成本搭建一个完全属于你自己的个人网站。阿里云 + GitHub Pages 实战指南。',
+        tags: ['教程', 'GitHub Pages', '域名']
+    },
+    {
+        title: '独立开发者工具链推荐 2026',
+        slug: 'indie-dev-toolchain-2026',
+        date: '2026-08-01',
+        excerpt: '盘点我作为独立开发者在用的工具：VS Code、Git、Vercel、Supabase……以及为什么选它们。',
+        tags: ['工具', '效率', '独立开发']
+    }
+];
+
+// Render blog cards
+(function() {
+    const grid = document.getElementById('blogCardGrid');
+    if (!grid) return;
+    blogPosts.slice(0, 3).forEach(post => {
+        const card = document.createElement('a');
+        card.className = 'card';
+        card.href = '/blog/' + post.slug + '.html';
+        card.innerHTML =
+            '<h3>' + post.title + '</h3>' +
+            '<div class="card-meta">' + post.date + '</div>' +
+            '<p>' + post.excerpt + '</p>' +
+            '<div class="card-tags">' + post.tags.map(t => '<span class="tag">' + t + '</span>').join('') + '</div>';
+        grid.appendChild(card);
+    });
+})();
 </script>
 
 </body>

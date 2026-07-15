@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客 · 风起云梦</title>
+    <meta name="description" content="风起云梦博客 — 技术笔记、创作心得、独立开发日志。">
+    <link rel="canonical" href="https://windfromyunmeng.com/blog/">
+    <meta name="robots" content="index, follow">
+    <style>
+        :root {
+            --bg: #0a0c14; --bg-card: #121620; --text: #e0e4f0;
+            --text-heading: #f0f3ff; --text-dim: #8890b0; --text-dim2: #5c6480;
+            --accent: #6c9fff; --accent-dim: rgba(108,159,255,0.15);
+            --border: #1e2435; --border-hover: rgba(108,159,255,0.3);
+            --nav-bg: rgba(10,12,20,0.85);
+            --tag-bg: rgba(108,159,255,0.1); --tag-text: var(--accent);
+        }
+        [data-theme="light"] {
+            --bg: #f5f6fa; --bg-card: #ffffff; --text: #2c3144;
+            --text-heading: #121420; --text-dim: #5c6480; --text-dim2: #99a0b8;
+            --accent: #4a7de0; --accent-dim: rgba(74,125,224,0.1);
+            --border: #e0e4f0; --border-hover: rgba(74,125,224,0.35);
+            --nav-bg: rgba(245,246,250,0.9);
+            --tag-bg: rgba(74,125,224,0.08); --tag-text: var(--accent);
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background 0.3s,color 0.3s}
+        .container{max-width:800px;margin:0 auto;padding:0 24px}
+        nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+        nav .container{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+        .nav-logo{font-size:1.05rem;font-weight:700;color:var(--text-heading);text-decoration:none}
+        .nav-logo .accent{color:var(--accent)}
+        .nav-links{display:flex;gap:28px;list-style:none}
+        .nav-links a{color:var(--text-dim);text-decoration:none;font-size:0.88rem;transition:color 0.2s}
+        .nav-links a:hover{color:var(--text-heading)}
+        .theme-toggle{background:var(--bg-card);border:1px solid var(--border);border-radius:100px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;color:var(--text-dim)}
+        .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+        .header{padding:120px 0 40px;text-align:center}
+        .header h1{font-size:2.2rem;font-weight:800;color:var(--text-heading)}
+        .header p{color:var(--text-dim);margin-top:8px}
+        .post-list{display:flex;flex-direction:column;gap:18px;padding-bottom:80px}
+        .post-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 32px;text-decoration:none;color:inherit;transition:all 0.3s;display:block}
+        .post-card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
+        .post-card h2{font-size:1.2rem;color:var(--text-heading);margin-bottom:4px}
+        .post-card .meta{font-size:0.82rem;color:var(--text-dim2);margin-bottom:8px}
+        .post-card .excerpt{color:var(--text-dim);font-size:0.93rem;line-height:1.65}
+        .post-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+        .tag{font-size:0.72rem;padding:4px 10px;border-radius:100px;background:var(--tag-bg);color:var(--tag-text)}
+        footer{text-align:center;padding:36px 0;border-top:1px solid var(--border);color:var(--text-dim);font-size:0.84rem}
+        footer a{color:var(--accent);text-decoration:none}
+        @media(max-width:768px){.nav-links{display:none}.header h1{font-size:1.8rem}.post-card{padding:22px 20px}}
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="container">
+        <div class="nav-left">
+            <a href="/" class="nav-logo"><span class="accent">⻛</span>起云梦</a>
+            <ul class="nav-links">
+                <li><a href="/#about">关于</a></li>
+                <li><a href="/#projects">项目</a></li>
+                <li><a href="/blog/">博客</a></li>
+                <li><a href="/#contact">联系</a></li>
+            </ul>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换明暗主题">🌙</button>
+    </div>
+</nav>
+
+<div class="header">
+    <div class="container">
+        <h1>📝 博客</h1>
+        <p>技术笔记 · 创作心得 · 独立开发日志</p>
+    </div>
+</div>
+
+<div class="post-list container" id="postList">
+    <!-- Populated by JS -->
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 风起云梦 · <a href="/">windfromyunmeng.com</a></p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') { html.setAttribute('data-theme','light'); toggle.textContent='☀️'; }
+    else { html.removeAttribute('data-theme'); toggle.textContent='🌙'; }
+    toggle.addEventListener('click',()=>{
+        if(html.hasAttribute('data-theme')){html.removeAttribute('data-theme');localStorage.setItem('theme','dark');toggle.textContent='🌙'}
+        else{html.setAttribute('data-theme','light');localStorage.setItem('theme','light');toggle.textContent='☀️'}
+    });
+})();
+
+const blogPosts = [
+    {title:'你好，世界 🌍',slug:'hello-world',date:'2026-07-15',excerpt:'第一篇博客，记录「风起云梦」品牌上线的心路历程。从域名注册到网站部署，一个独立创作者的起点。',tags:['随笔','独立开发']},
+    {title:'如何用 GitHub Pages + 自定义域名 零成本搭建个人网站',slug:'github-pages-custom-domain',date:'2026-07-20',excerpt:'从注册域名到上线，零服务器成本搭建一个完全属于你自己的个人网站。阿里云 + GitHub Pages 实战指南。',tags:['教程','GitHub Pages','域名']},
+    {title:'独立开发者工具链推荐 2026',slug:'indie-dev-toolchain-2026',date:'2026-08-01',excerpt:'盘点我作为独立开发者在用的工具：VS Code、Git、Vercel、Supabase……以及为什么选它们。',tags:['工具','效率','独立开发']}
+];
+
+const list = document.getElementById('postList');
+blogPosts.forEach(p=>{
+    const a = document.createElement('a');
+    a.className='post-card';a.href=p.slug+'.html';
+    a.innerHTML='<h2>'+p.title+'</h2><div class="meta">'+p.date+'</div><div class="excerpt">'+p.excerpt+'</div><div class="tags">'+p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>';
+    list.appendChild(a);
+});
+</script>
+
+</body>
+</html>
