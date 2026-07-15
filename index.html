@@ -164,6 +164,37 @@
         }
         .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
+        /* Language Switcher */
+        .lang-switcher {
+            position: relative;
+        }
+        .lang-current {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 100px; padding: 8px 14px;
+            display: flex; align-items: center; gap: 6px;
+            cursor: pointer; font-size: 0.82rem; font-weight: 600;
+            color: var(--text); transition: all 0.2s; font-family: inherit;
+            white-space: nowrap;
+        }
+        .lang-current:hover { border-color: var(--accent); }
+        .lang-current .arrow { font-size: 0.6rem; color: var(--text-dim); transition: transform 0.2s; }
+        .lang-switcher.open .lang-current .arrow { transform: rotate(180deg); }
+        .lang-dropdown {
+            position: absolute; top: calc(100% + 6px); right: 0;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 6px; min-width: 140px;
+            display: none; flex-direction: column; gap: 2px;
+            box-shadow: var(--shadow); z-index: 200;
+        }
+        .lang-switcher.open .lang-dropdown { display: flex; }
+        .lang-option {
+            padding: 8px 14px; border-radius: 8px; border: none;
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; text-align: left; transition: background 0.15s; font-family: inherit;
+        }
+        .lang-option:hover { background: var(--bg-card-hover); }
+        .lang-option.active { color: var(--accent); font-weight: 600; }
+
         /* ==========================================
            HERO
            ========================================== */
@@ -335,6 +366,17 @@
             </ul>
         </div>
         <div class="nav-right">
+            <div class="lang-switcher" id="langSwitcher">
+                <button class="lang-current" id="langCurrent">
+                    <span id="langLabel">简中</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <button class="lang-option active" data-lang="zh-CN">🇨🇳 简体中文</button>
+                    <button class="lang-option" data-lang="en">🇺🇸 English</button>
+                    <button class="lang-option" data-lang="ja">🇯🇵 日本語</button>
+                </div>
+            </div>
             <button class="theme-toggle" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">🌙</button>
         </div>
     </div>
@@ -630,6 +672,170 @@ const blogPosts = [
         grid.appendChild(card);
     });
 })();
+
+// ===== I18N SYSTEM =====
+const I18N = {
+'zh-CN': {
+'nav a[href="#about"]':'关于','nav a[href="#what-i-do"]':'领域','nav a[href="#projects"]':'项目','nav a[href="#blog"]':'博客','nav a[href="#contact"]':'联系',
+'.hero-tag':'✦ Indie Creator','.hero p':'Web 应用开发者 · 独立自媒体人 · AI 短片创作者。风起于青萍之末，梦生于云海之间。',
+'.hero a[href="#projects"]':'查看作品','.hero a[href="#contact"]':'联系我','.hero a[href="/blog/"]':'阅读博客',
+'.hero-stats .stat:nth-child(1) .stat-label':'页面访问','.hero-stats .stat:nth-child(2) .stat-label':'创作领域','.hero-stats .stat:nth-child(3) .stat-label':'可能',
+'#about .section-label':'About','#about .section-title':'关于风起云梦',
+'#about .about-text p:nth-of-type(1)':'<strong>云梦风起网络工作室</strong>旗下独立创作品牌「风起云梦」，致力于 Web 应用与软件开发，同时运营自媒体内容，未来将持续探索 AI 视频短片等数字创作领域。',
+'#about .about-text p:nth-of-type(2)':'风起，是灵感的涌动；云梦，是创造的彼岸。每一次创作，都是一阵风，吹向未知的云梦之地。',
+'#about .brand-meaning h3':'品牌释义',
+'#about .brand-meaning .line:nth-child(2) .meaning':'<strong>Wind</strong> — 灵感，流动，驱动力',
+'#about .brand-meaning .line:nth-child(3) .meaning':'<strong>Rise</strong> — 启动，出发，行动力',
+'#about .brand-meaning .line:nth-child(4) .meaning':'<strong>Cloud</strong> — 数据，连接，无限可能',
+'#about .brand-meaning .line:nth-child(5) .meaning':'<strong>Dream</strong> — 愿景，创造，想象力',
+'#what-i-do .section-label':'What I Do','#what-i-do .section-title':'创作领域','#what-i-do .section-desc':'跨领域创作，用一个品牌连接所有热爱。',
+'#what-i-do .card:nth-child(1) h3':'Web App 开发','#what-i-do .card:nth-child(1) p':'独立开发实用 Web 应用与工具软件，从想法到产品，全栈交付。',
+'#what-i-do .card:nth-child(2) h3':'自媒体运营','#what-i-do .card:nth-child(2) p':'创作编程、技术、AI 相关内容，在各大平台分享知识与独到见解。',
+'#what-i-do .card:nth-child(3) h3':'AI 视频短片','#what-i-do .card:nth-child(3) p':'探索 AI 驱动的视频创作，用新技术讲述有温度、有力量的故事。',
+'#projects .section-label':'Projects','#projects .section-title':'项目作品','#projects .section-desc':'一个作品，一阵风。从零到一，持续打磨中。',
+'#projects .card:nth-child(1) h3':'个人官网 ↗','#projects .card:nth-child(1) p':'风起云梦品牌官网，展示作品、博客与联系方式。',
+'#projects .card:nth-child(2) h3':'更多项目开发中…','#projects .card:nth-child(2) p':'Web App、工具软件、创意作品陆续上线，敬请期待。',
+'#projects .card:nth-child(3) h3':'GitHub 主页 ↗','#projects .card:nth-child(3) p':'开源代码与技术沉淀，欢迎 Star 和 Follow。',
+'#blog .section-label':'Blog','#blog .section-title':'最新文章','#blog .section-desc':'技术笔记、创作心得、独立开发日志。','#blog a[href="/blog/"]':'查看全部 →',
+'#social .section-label':'Connect','#social .section-title':'找到我','#social .section-desc':'关注我在各大平台的账号，交个朋友。',
+'#social .social-link:nth-child(3) .handle':'风起云梦','#social .social-link:nth-child(4) .handle':'即将开通',
+'#contact .section-label':'Contact','#contact .section-title':'联系我','#contact p':'合作提案、技术交流，或者只是打个招呼 👋',
+'.visit-counter':'👀 本站累计被访问了 <strong id="visitCount">—</strong> 次（你的浏览器）',
+'footer p:nth-of-type(1)':'© 2026 风起云梦 · 云梦风起网络工作室'
+},
+'en': {
+'nav a[href="#about"]':'About','nav a[href="#what-i-do"]':'Work','nav a[href="#projects"]':'Projects','nav a[href="#blog"]':'Blog','nav a[href="#contact"]':'Contact',
+'.hero-tag':'✦ Indie Creator','.hero p':'Web Developer · Indie Content Creator · AI Video Storyteller. The wind rises from the tip of a blade of grass; dreams are born among the sea of clouds.',
+'.hero a[href="#projects"]':'View Work','.hero a[href="#contact"]':'Contact','.hero a[href="/blog/"]':'Read Blog',
+'.hero-stats .stat:nth-child(1) .stat-label':'Page Views','.hero-stats .stat:nth-child(2) .stat-label':'Fields','.hero-stats .stat:nth-child(3) .stat-label':'Possibilities',
+'#about .section-label':'About','#about .section-title':'About Wind from Yunmeng',
+'#about .about-text p:nth-of-type(1)':'<strong>Yunmeng Fengqi Network Studio</strong> presents "Wind from Yunmeng" — an indie creative brand dedicated to Web app development, self-media content, and the future of AI-powered video storytelling.',
+'#about .about-text p:nth-of-type(2)':'The wind rises — inspiration stirs. The cloud dreams — creation awaits. Every project is a gust of wind, blowing toward uncharted lands of imagination.',
+'#about .brand-meaning h3':'Brand Meaning',
+'#about .brand-meaning .line:nth-child(2) .meaning':'<strong>Wind</strong> — Inspiration, flow, driving force',
+'#about .brand-meaning .line:nth-child(3) .meaning':'<strong>Rise</strong> — Launch, departure, momentum',
+'#about .brand-meaning .line:nth-child(4) .meaning':'<strong>Cloud</strong> — Data, connection, infinite possibility',
+'#about .brand-meaning .line:nth-child(5) .meaning':'<strong>Dream</strong> — Vision, creation, imagination',
+'#what-i-do .section-label':'What I Do','#what-i-do .section-title':'Creative Fields','#what-i-do .section-desc':'Cross-disciplinary creation — one brand, all passions.',
+'#what-i-do .card:nth-child(1) h3':'Web App Dev','#what-i-do .card:nth-child(1) p':'Building practical web applications and tools. From idea to product, full-stack delivery.',
+'#what-i-do .card:nth-child(2) h3':'Content Creation','#what-i-do .card:nth-child(2) p':'Creating tutorials, reviews, and knowledge-sharing content about coding, tech, and AI across major platforms.',
+'#what-i-do .card:nth-child(3) h3':'AI Filmmaking','#what-i-do .card:nth-child(3) p':'Exploring AI-driven video creation — telling warm, powerful stories with emerging technology.',
+'#projects .section-label':'Projects','#projects .section-title':'Portfolio','#projects .section-desc':'Every project is a breeze. Building from zero to one.',
+'#projects .card:nth-child(1) h3':'Personal Site ↗','#projects .card:nth-child(1) p':'Official brand website — portfolio, blog, and contact.',
+'#projects .card:nth-child(2) h3':'More Coming Soon…','#projects .card:nth-child(2) p':'Web apps, tools, and creative works — launching soon.',
+'#projects .card:nth-child(3) h3':'GitHub ↗','#projects .card:nth-child(3) p':'Open source code and technical notes. Star and follow!',
+'#blog .section-label':'Blog','#blog .section-title':'Latest Posts','#blog .section-desc':'Tech notes, creative thoughts, indie dev log.','#blog a[href="/blog/"]':'View All →',
+'#social .section-label':'Connect','#social .section-title':'Find Me','#social .section-desc':'Follow me across platforms. Let\'s be friends.',
+'#social .social-link:nth-child(3) .handle':'FengQiYunMeng','#social .social-link:nth-child(4) .handle':'Coming Soon',
+'#contact .section-label':'Contact','#contact .section-title':'Get in Touch','#contact p':'Collaboration, discussion, or just say hi 👋',
+'.visit-counter':'👀 This page has been visited <strong id="visitCount">—</strong> times (your browser)',
+'footer p:nth-of-type(1)':'© 2026 Wind from Yunmeng · Yunmeng Fengqi Network Studio'
+},
+'ja': {
+'nav a[href="#about"]':'概要','nav a[href="#what-i-do"]':'活動','nav a[href="#projects"]':'作品','nav a[href="#blog"]':'ブログ','nav a[href="#contact"]':'連絡',
+'.hero-tag':'✦ 独立創作者','.hero p':'Web開発者 · 個人メディア運営 · AI映像クリエイター。風は青萍の末より起こり、夢は雲海の間に生まれる。',
+'.hero a[href="#projects"]':'作品を見る','.hero a[href="#contact"]':'連絡','.hero a[href="/blog/"]':'ブログを読む',
+'.hero-stats .stat:nth-child(1) .stat-label':'閲覧数','.hero-stats .stat:nth-child(2) .stat-label':'分野','.hero-stats .stat:nth-child(3) .stat-label':'可能性',
+'#about .section-label':'概要','#about .section-title':'風起雲夢について',
+'#about .about-text p:nth-of-type(1)':'<strong>雲夢風起ネットワークスタジオ</strong>が運営する「風起雲夢」は、Webアプリ開発、メディア運営、AI映像制作に取り組む独立クリエイティブブランドです。',
+'#about .about-text p:nth-of-type(2)':'風起——それはインスピレーションの芽生え。雲夢——それは創造の彼方。すべての作品が一陣の風となり、未知なる雲夢の地へと吹き渡る。',
+'#about .brand-meaning h3':'ブランドの意味',
+'#about .brand-meaning .line:nth-child(2) .meaning':'<strong>風</strong> — インスピレーション、流動、原動力',
+'#about .brand-meaning .line:nth-child(3) .meaning':'<strong>起</strong> — 始動、出発、推進力',
+'#about .brand-meaning .line:nth-child(4) .meaning':'<strong>雲</strong> — データ、接続、無限の可能性',
+'#about .brand-meaning .line:nth-child(5) .meaning':'<strong>夢</strong> — ビジョン、創造、想像力',
+'#what-i-do .section-label':'活動分野','#what-i-do .section-title':'創作分野','#what-i-do .section-desc':'分野を超えた創作——すべての情熱をひとつのブランドで。',
+'#what-i-do .card:nth-child(1) h3':'Webアプリ開発','#what-i-do .card:nth-child(1) p':'実用的なWebアプリとツールを開発。アイデアから製品までフルスタックで提供。',
+'#what-i-do .card:nth-child(2) h3':'メディア運営','#what-i-do .card:nth-child(2) p':'プログラミング、技術、AIに関するチュートリアルやレビューを各プラットフォームで発信。',
+'#what-i-do .card:nth-child(3) h3':'AI映像制作','#what-i-do .card:nth-child(3) p':'AIを活用した映像創作を探求——新しい技術で温かみのある物語を紡ぐ。',
+'#projects .section-label':'作品','#projects .section-title':'プロジェクト','#projects .section-desc':'すべての作品が一陣の風。ゼロからイチへ。',
+'#projects .card:nth-child(1) h3':'公式サイト ↗','#projects .card:nth-child(1) p':'ブランド公式サイト——作品、ブログ、お問い合わせ。',
+'#projects .card:nth-child(2) h3':'準備中…','#projects .card:nth-child(2) p':'Webアプリ、ツール、クリエイティブ作品——近日公開。',
+'#projects .card:nth-child(3) h3':'GitHub ↗','#projects .card:nth-child(3) p':'オープンソースコードと技術メモ。StarとFollowをお願いします！',
+'#blog .section-label':'Blog','#blog .section-title':'最新記事','#blog .section-desc':'技術ノート、創作の考察、個人開発の記録。','#blog a[href="/blog/"]':'すべて見る →',
+'#social .section-label':'Connect','#social .section-title':'フォロー','#social .section-desc':'各プラットフォームでフォローお願いします。',
+'#social .social-link:nth-child(3) .handle':'風起雲夢','#social .social-link:nth-child(4) .handle':'準備中',
+'#contact .section-label':'Contact','#contact .section-title':'お問い合わせ','#contact p':'コラボ、技術相談、あるいはただの挨拶 👋',
+'.visit-counter':'👀 このサイトの累計訪問数：<strong id="visitCount">—</strong> 回（お使いのブラウザ）',
+'footer p:nth-of-type(1)':'© 2026 風起雲夢 · 雲夢風起ネットワークスタジオ'
+}
+};
+
+const I18N_HTML_KEYS = [
+'#about .about-text p:nth-of-type(1)',
+'#about .brand-meaning .line:nth-child(2) .meaning','#about .brand-meaning .line:nth-child(3) .meaning','#about .brand-meaning .line:nth-child(4) .meaning','#about .brand-meaning .line:nth-child(5) .meaning',
+'.visit-counter'
+];
+
+function applyLanguage(lang) {
+const dict = I18N[lang];
+Object.keys(dict).forEach(sel => {
+const el = document.querySelector(sel);
+if (!el) return;
+if (I18N_HTML_KEYS.includes(sel)) { el.innerHTML = dict[sel]; }
+else { el.textContent = dict[sel]; }
+});
+document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('active'));
+const activeOpt = document.querySelector('.lang-option[data-lang="'+lang+'"]');
+if (activeOpt) activeOpt.classList.add('active');
+const labels = {'zh-CN':'简中','en':'EN','ja':'日本語'};
+document.getElementById('langLabel').textContent = labels[lang] || lang;
+document.getElementById('langSwitcher').classList.remove('open');
+localStorage.setItem('lang', lang);
+renderBlogCards(lang);
+}
+
+const blogPostsI18n = {
+'zh-CN': [
+{title:'你好，世界 🌍',slug:'hello-world',date:'2026-07-15',excerpt:'第一篇博客，记录「风起云梦」品牌上线的心路历程。',tags:['随笔','独立开发']},
+{title:'GitHub Pages + 自定义域名 零成本搭建个人网站',slug:'github-pages-custom-domain',date:'2026-07-20',excerpt:'零服务器成本搭建完全属于自己的个人网站。实战指南。',tags:['教程','GitHub Pages','域名']},
+{title:'独立开发者工具链推荐 2026',slug:'indie-dev-toolchain-2026',date:'2026-08-01',excerpt:'盘点我在用的工具：VS Code、Git、Vercel、Supabase……',tags:['工具','效率','独立开发']}
+],
+'en': [
+{title:'Hello, World 🌍',slug:'hello-world',date:'2026-07-15',excerpt:'The first post — launching "Wind from Yunmeng", from domain to deployment.',tags:['Journal','Indie Dev']},
+{title:'Free Site with GitHub Pages + Custom Domain',slug:'github-pages-custom-domain',date:'2026-07-20',excerpt:'Build your own website at zero hosting cost. A practical guide.',tags:['Tutorial','GitHub Pages','Domain']},
+{title:'Indie Dev Toolchain 2026',slug:'indie-dev-toolchain-2026',date:'2026-08-01',excerpt:'VS Code, Git, Vercel, Supabase — my tools and why I chose them.',tags:['Tools','Productivity','Indie Dev']}
+],
+'ja': [
+{title:'こんにちは、世界 🌍',slug:'hello-world',date:'2026-07-15',excerpt:'「風起雲夢」ブランド立ち上げ。ドメイン登録からサイト公開まで。',tags:['随筆','個人開発']},
+{title:'GitHub Pages + 独自ドメインで無料サイト構築',slug:'github-pages-custom-domain',date:'2026-07-20',excerpt:'サーバー費用ゼロで独自ドメインサイトを公開。実践ガイド。',tags:['チュートリアル','GitHub Pages','ドメイン']},
+{title:'個人開発者ツールチェイン 2026',slug:'indie-dev-toolchain-2026',date:'2026-08-01',excerpt:'VS Code、Git、Vercel、Supabase…選定理由とともに紹介。',tags:['ツール','生産性','個人開発']}
+]
+};
+
+function renderBlogCards(lang) {
+const grid = document.getElementById('blogCardGrid');
+if (!grid) return;
+grid.innerHTML = '';
+const posts = blogPostsI18n[lang] || blogPostsI18n['zh-CN'];
+posts.slice(0, 3).forEach(post => {
+const card = document.createElement('a');
+card.className = 'card';
+card.href = '/blog/' + post.slug + '.html';
+card.innerHTML =
+'<h3>' + post.title + '</h3>' +
+'<div class="card-meta">' + post.date + '</div>' +
+'<p>' + post.excerpt + '</p>' +
+'<div class="card-tags">' + post.tags.map(t => '<span class="tag">' + t + '</span>').join('') + '</div>';
+grid.appendChild(card);
+});
+}
+
+// Lang switcher UI
+document.getElementById('langCurrent').addEventListener('click', () => {
+document.getElementById('langSwitcher').classList.toggle('open');
+});
+document.addEventListener('click', (e) => {
+if (!document.getElementById('langSwitcher').contains(e.target)) {
+document.getElementById('langSwitcher').classList.remove('open');
+}
+});
+document.querySelectorAll('.lang-option').forEach(btn => {
+btn.addEventListener('click', () => { applyLanguage(btn.dataset.lang); });
+});
+
+const savedLang = localStorage.getItem('lang') || 'zh-CN';
+if (savedLang !== 'zh-CN') applyLanguage(savedLang);
 </script>
 
 </body>
